@@ -1,37 +1,27 @@
-# Python environments
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python
 venv/
 .venv/
-env/
-
-# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 
-# Node / Next.js generated files
+# Node / Next.js
 node_modules/
-frontend/node_modules/
-frontend/.next/
-frontend/out/
-frontend/frontend/node_modules/
-frontend/frontend/.next/
+.next/
+out/
 
 # Build output
-build/
 dist/
-coverage/
+build/
 
-# OS/editor files
+# IDE and OS files
+.vscode/
 .DS_Store
 Thumbs.db
-node_modules/
-node_modules/
-venv/
-
-
-.env
-venv/
-
-frontend/.next/
