@@ -1,0 +1,14 @@
+
+{
+  "name": "intellidesk-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IntelliDesk monorepo development scripts",
+  "scripts": {
+    "dev": "concurrently -n frontend,backend -c blue,green \"npm run dev --prefix frontend\" \"npm run dev:backend\"",
+    "dev:backend": "cd backend && venv\\Scripts\\python -m uvicorn main:app --reload --port 8000"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

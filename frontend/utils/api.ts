@@ -1,23 +1,33 @@
-const API_BASE_URL =
+
+export const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
-export async function checkBackendHealth(): Promise<{
+export type Health = {
   ok: boolean;
   message: string;
-}> {
+};
+
+export async function checkBackendHealth(): Promise<Health> {
   try {
-    const res = await fetch(`${API_BASE_URL}/health`, {
+    const response = await fetch(`${API_BASE_URL}/health`, {
       cache: "no-store",
     });
 
-    if (!res.ok) {
-      return { ok: false, message: `HTTP ${res.status}` };
+    if (!response.ok) {
+      return { ok: false, message: `HTTP ${response.status}` };
     }
 
-    const data = await res.json();
+    const data = await response.json();
 
-    return { ok: true, message: JSON.stringify(data) };
-  } catch (err) {
-    return { ok: false, message: (err as Error).message };
+    return {
+      ok: true,
+      message: `${data.service} is ${data.status}`,
+    };
+  } catch {
+    return {
+      ok: false,
+      message:
+        "The request failed. Is the backend running, and is CORS configured?",
+    };
   }
 }
