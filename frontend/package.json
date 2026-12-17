@@ -5,10 +5,10 @@
   "main": "postcss.config.js",
   "scripts": {
     "dev": "next dev",
-    "build": "next build --no-lint",
-    "vercel-build": "next build --no-lint",
+    "build": "next build",
+    "vercel-build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",
