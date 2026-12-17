@@ -24,3 +24,4 @@ websockets==17.2
 langgraph
 google-genai
 httpx2
+fastmcp==4.2.10
