@@ -1,7 +1,7 @@
-
 import logging
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException ,Depends
+from routers.auth import get_current_user
 from pydantic import BaseModel, Field
 
 from graph.build import initial_state
@@ -30,7 +30,7 @@ async def run_graph_async(state: dict) -> dict:
 
 
 @router.post("/api/chat", response_model=ChatResponse)
-async def chat(request: ChatRequest) -> ChatResponse:
+async def chat(request: ChatRequest,current_user: dict = Depends(get_current_user),) -> ChatResponse:
     message = request.message.strip()
 
     if not message:
