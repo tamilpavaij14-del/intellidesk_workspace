@@ -69,4 +69,4 @@ Rules:
         }
     )
 
-    # R
+    return {"messages": messages}

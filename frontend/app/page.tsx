@@ -1,15 +1,23 @@
+"use client";
 
-import BackendStatus from "../components/backend-status";
-import ChatBox from "../components/chat-box";
+		import { createClient } from "@/utils/supabase/client";
 
-export default function Home() {
-  return (
-    <main style={{ padding: 32 }}>
-      <h1>IntelliDesk</h1>
+		export default function LoginPage() {
+		  const supabase = createClient();
 
-      <BackendStatus />
+		  async function signInWithGoogle() {
+			await supabase.auth.signInWithOAuth({
+			  provider: "google",
+			  options: { redirectTo: `${location.origin}/auth/callback` },
+			});
+		  }
 
-      <ChatBox />
-    </main>
-  );
-}
+		  return (
+			<main style={{ padding: 32 }}>
+			  <h1>Sign in to IntelliDesk</h1>
+			  <button onClick={signInWithGoogle} style={{ padding: 10 }}>
+				Sign in with Google
+			  </button>
+			</main>
+		  );
+		}
