@@ -1,19 +1,7 @@
-
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    // Keep the project root inside frontend.
-    root: process.cwd(),
-
-    // Enable Tailwind CSS processing.
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  allowedDevOrigins: ["10.236.204.149"],
 };
 
 export default nextConfig;
